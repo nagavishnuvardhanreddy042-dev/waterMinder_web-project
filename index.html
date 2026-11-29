@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaterMinder | Daily Hydration Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="drop">◆</span> WaterMinder</a>
+    <span class="date" id="today"></span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR DAILY HYDRATION COMPANION</p>
+        <h1>Stay hydrated.<br><span>Feel refreshed.</span></h1>
+        <p class="sub">Small sips add up. Keep track of your water throughout the day.</p>
+      </div>
+      <div class="glass-art" aria-hidden="true">💧</div>
+    </section>
+
+    <section class="dashboard">
+      <article class="card progress-card">
+        <div class="section-head">
+          <div><p class="eyebrow">TODAY'S PROGRESS</p><h2>Your water goal</h2></div>
+          <button class="text-button" id="editGoal">Edit goal</button>
+        </div>
+        <div class="progress-layout">
+          <div class="ring" id="progressRing">
+            <div class="ring-center">
+              <strong id="percent">0%</strong>
+              <span>completed</span>
+            </div>
+          </div>
+          <div class="progress-info">
+            <strong><span id="consumed">0</span><small> ml</small></strong>
+            <p>of <span id="goalLabel">2000</span> ml daily goal</p>
+            <div class="remaining" id="remaining">2,000 ml to go</div>
+          </div>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </article>
+
+      <article class="card add-card">
+        <p class="eyebrow">QUICK ADD</p>
+        <h2>Log a glass of water</h2>
+        <p class="muted">Choose an amount to update your progress.</p>
+        <div class="amounts">
+          <button class="amount active" data-amount="150"><span>🥛</span><b>150 ml</b></button>
+          <button class="amount" data-amount="250"><span>🥤</span><b>250 ml</b></button>
+          <button class="amount" data-amount="500"><span>🧴</span><b>500 ml</b></button>
+        </div>
+        <button class="primary-button" id="addWater">+ Add water</button>
+        <p class="status" id="status" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="card history-card">
+        <div class="section-head"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>Today's water log</h2></div><button class="text-button" id="resetDay">Reset day</button></div>
+        <div id="history" class="history"><p class="empty">No drinks logged yet. Add your first glass!</p></div>
+      </article>
+      <article class="card reminder-card">
+        <p class="eyebrow">BUILD A HABIT</p>
+        <h2>Gentle reminders</h2>
+        <p class="muted">Turn on browser reminders while this page is open.</p>
+        <label class="toggle-row"><span>Remind me every hour</span><input type="checkbox" id="reminderToggle"></label>
+        <p class="small-note" id="reminderStatus">Reminders are off.</p>
+        <div class="tip"><span>✨</span><p><b>Little tip</b><br>Keep a water bottle nearby to make sipping easier.</p></div>
+      </article>
+    </section>
+    <footer>WaterMinder student project · Built by <strong>N. Vishnu Vardhan Reddy</strong> · HTML, CSS & JavaScript</footer>
+  </main>
+
+  <dialog id="goalDialog">
+    <form method="dialog" id="goalForm">
+      <h2>Set your daily goal</h2>
+      <p class="muted">Enter a goal in millilitres. This is a tracker setting, not medical advice.</p>
+      <input id="goalInput" type="number" min="250" max="6000" step="50" required>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveGoal" value="default">Save goal</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
