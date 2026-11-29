@@ -3,6 +3,11 @@
 A simple and responsive Web Technology mini project 
 that helps users track their daily water intake.
 
+## Live Link
+
+https://nagavishnuvardhanreddy042-dev.github.io/waterMinder_web-project/
+
+
 ## Features
 
 - Add water (150 ml, 250 ml, 500 ml).
